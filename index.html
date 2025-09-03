@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOLON Marketing Funnel Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: #667eea;
+        }
+
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .content-section h2 {
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .content-section h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .funnel-stages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stage-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            pointer-events: none;
+        }
+
+        .stage-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stage-metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 20px;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 1s ease;
+        }
+
+        .district-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .district-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+
+        .district-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .district-target {
+            font-size: 1.5rem;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .risk-level {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .risk-high { background: #e74c3c; }
+        .risk-medium { background: #f39c12; }
+        .risk-low { background: #27ae60; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 2rem; }
+            .content-section { padding: 2rem; }
+            nav ul { gap: 1rem; }
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">FOLON</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('overview')" class="active">Overview</a></li>
+                        <li><a href="#" onclick="showSection('funnel')">Marketing Funnel</a></li>
+                        <li><a href="#" onclick="showSection('targets')">Targets & Metrics</a></li>
+                        <li><a href="#" onclick="showSection('districts')">District Strategy</a></li>
+                        <li><a href="#" onclick="showSection('budget')">Budget & ROI</a></li>
+                        <li><a href="#" onclick="showSection('timeline')">Timeline</a></li>
+                        <li><a href="#" onclick="showSection('risks')">Risk Analysis</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero">
+                <h1>FOLON Marketing Funnel Strategy</h1>
+                <p>Comprehensive strategic framework for acquiring 33,250 app downloads and converting them into 14,150+ active users over 11 months (August 2025 - June 2026)</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">33,250</span>
+                        <span>App Downloads</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">17,700</span>
+                        <span>Registered Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">3,112</span>
+                        <span>Advisory Subscriptions</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">BDT 2.97M</span>
+                        <span>Total Investment</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview Section -->
+            <section class="content-section active" id="overview">
+                <h2>Executive Summary</h2>
+                <p>The revised FOLON Marketing Funnel is a comprehensive strategic framework designed to acquire <strong>33,250 app downloads</strong> and convert them into <strong>14,150+ active users</strong> over an 11-month period with a total investment of <strong>BDT 2.97M</strong>.</p>
+                
+                <h3>Key Objectives</h3>
+                <ul>
+                    <li><strong>Primary Goal:</strong> 33,250 realistic app downloads</li>
+                    <li><strong>Secondary Goal:</strong> 17,700 registered users (53.2% conversion rate)</li>
+                    <li><strong>Tertiary Goal:</strong> 14,150+ active users (progressive growth from 200 to 2,400)</li>
+                    <li><strong>Revenue Goal:</strong> 3,112 advisory subscriptions with progressive monthly growth</li>
+                </ul>
+
+                <h3>Strategic Approach</h3>
+                <p>Focus on quality over quantity with higher conversion rates, improved user engagement, and sustainable growth patterns based on proven market research.</p>
+
+                <h3>Market Research Foundation</h3>
+                <div class="chart-container">
+                    <h4>Target Market Analysis</h4>
+                    <p><strong>Target Downloads:</strong> 33,250</p>
+                    <p><strong>Available Market:</strong> 1.74M smartphone users in operational areas</p>
+                    <p><strong>Market Penetration:</strong> 1.9% (realistic and sustainable)</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 1.9%;"></div>
+                    </div>
+                    <small>Market Penetration: 1.9% of available market</small>
+                </div>
+            </section>
+
+            <!-- Marketing Funnel Section -->
+            <section class="content-section" id="funnel">
+                <h2>5-Stage Marketing Funnel</h2>
+                
+                <!-- Funnel Stage Connections -->
+                <div class="chart-container">
+                    <h3>Funnel Stage Connections</h3>
+                    <div style="text-align: center; font-size: 1.2rem; margin: 2rem 0;">
+                        <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem;">
+                            <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: bold;">
+                                33,250<br><small>Downloads</small>
+                            </div>
+                            <span style="font-size: 2rem;">→</span>
+                            <div style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: bold;">
+                                17,700<br><small>Registered (53.2%)</small>
+                            </div>
+                            <span style="font-size: 2rem;">→</span>
+                            <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: bold;">
+                                2,400<br><small>Peak Active</small>
+                            </div>
+                            <span style="font-size: 2rem;">→</span>
+                            <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; padding: 1rem 2rem; border-radius: 15px; font-weight: bold;">
+                                3,112<br><small>Subscriptions</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>🎯 REACH → ACTIVATION</h4>
+                    <p>Seamless onboarding with immediate value delivery. Weather data accessible without registration, progressive registration flow, and field advisor assistance increasing conversion by 80%</p>
+
+                    <h4>⚡ ACTIVATION → ENGAGEMENT</h4>
+                    <p>Habit formation through gamification. XP system, tier progression (Bronze→Silver→Gold→Platinum), and immediate gratification with 100 XP welcome bonus</p>
+
+                    <h4>🔄 ENGAGEMENT → RETENTION</h4>
+                    <p>Value accumulation model with learning progress, social capital, and economic value. Network effects through village-level user groups and peer knowledge sharing</p>
+
+                    <h4>💰 RETENTION → REQUEST</h4>
+                    <p>Trust-based monetization through tier-qualified offerings. 90% of loyal users establish trust, 80% qualify for services, leading to sustainable revenue generation</p>
+                </div>
+
+                <!-- App Engagement Model -->
+                <div class="chart-container">
+                    <h3>🎮 App Engagement Model</h3>
+                    <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 2rem 0;">
+                        <div style="background: #cd7f32; color: white; padding: 1rem; border-radius: 10px; text-align: center; min-width: 120px;">
+                            <strong>Bronze</strong><br>0-500 XP
+                        </div>
+                        <span style="font-size: 1.5rem;">→</span>
+                        <div style="background: #c0c0c0; color: black; padding: 1rem; border-radius: 10px; text-align: center; min-width: 120px;">
+                            <strong>Silver</strong><br>500-1500 XP
+                        </div>
+                        <span style="font-size: 1.5rem;">→</span>
+                        <div style="background: #ffd700; color: black; padding: 1rem; border-radius: 10px; text-align: center; min-width: 120px;">
+                            <strong>Gold</strong><br>1500-3000 XP
+                        </div>
+                        <span style="font-size: 1.5rem;">→</span>
+                        <div style="background: #e5e4e2; color: black; padding: 1rem; border-radius: 10px; text-align: center; min-width: 120px;">
+                            <strong>Platinum</strong><br>3000+ XP
+                        </div>
+                    </div>
+
+                    <h4>🎯 Hook Model Implementation</h4>
+                    <p><strong>Trigger → Action → Reward → Investment</strong></p>
+                    <ul>
+                        <li><strong>External Triggers:</strong> SMS weather alerts, push notifications</li>
+                        <li><strong>Internal Triggers:</strong> Farming uncertainty, weather anxiety</li>
+                        <li><strong>Variable Rewards:</strong> Community recognition, knowledge discovery</li>
+                        <li><strong>Investment:</strong> Data input, content creation, social connections</li>
+                    </ul>
+
+                    <h4>⭐ XP System Architecture</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Activity</th>
+                                    <th>XP Reward</th>
+                                    <th>Frequency</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Daily Login</td><td>10 XP</td><td>Daily</td><td>Habit formation</td></tr>
+                                <tr><td>Weather Check</td><td>5 XP</td><td>Multiple/day</td><td>Core feature usage</td></tr>
+                                <tr><td>Quiz Completion</td><td>25 XP</td><td>Weekly</td><td>Knowledge building</td></tr>
+                                <tr><td>Course Module</td><td>50 XP</td><td>As available</td><td>Deep learning</td></tr>
+                                <tr><td>Community Post</td><td>15 XP</td><td>Unlimited</td><td>Social engagement</td></tr>
+                                <tr><td>Expert Consultation</td><td>100 XP</td><td>Premium</td><td>High-value action</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>🏆 Achievement System</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1rem 0;">
+                        <div style="background: #f0f8ff; padding: 1rem; border-radius: 10px; border-left: 4px solid #667eea;">
+                            <strong>Knowledge Badges:</strong><br>
+                            Crop Expert, Weather Guru, Quiz Master
+                        </div>
+                        <div style="background: #f0fff0; padding: 1rem; border-radius: 10px; border-left: 4px solid #43e97b;">
+                            <strong>Social Badges:</strong><br>
+                            Helper, Mentor, Community Leader
+                        </div>
+                        <div style="background: #fff8f0; padding: 1rem; border-radius: 10px; border-left: 4px solid #f5576c;">
+                            <strong>Engagement Badges:</strong><br>
+                            Streak Keeper, Early Bird
+                        </div>
+                        <div style="background: #f8f0ff; padding: 1rem; border-radius: 10px; border-left: 4px solid #764ba2;">
+                            <strong>Economic Badges:</strong><br>
+                            Smart Borrower, Top Earner
+                        </div>
+                    </div>
+
+                    <h4>📊 Engagement Score Formula</h4>
+                    <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 10px; font-family: monospace; text-align: center; margin: 1rem 0;">
+                        <strong>Engagement Score =</strong><br>
+                        (Daily Sessions × 10 + Feature Usage × 5 + Content Consumption × 3 + Social Interaction × 8 + Achievement Progress × 15) ÷ Days Active
+                    </div>
+                </div>
+
+                <div class="funnel-stages">
+                    <div class="stage-card">
+                        <h4>Stage 1: REACH</h4>
+                        <p>Download Acquisition & Awareness</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">33,250</span>
+                                <span>Downloads</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 1.19M</span>
+                                <span>Budget (40%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 36</span>
+                                <span>Avg CPA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 2: ACTIVATION</h4>
+                        <p>Registration & Profile Setup</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">17,700</span>
+                                <span>Registered Users</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 742K</span>
+                                <span>Budget (25%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">53.2%</span>
+                                <span>Conversion Rate</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 3: ENGAGEMENT</h4>
+                        <p>Feature Usage & Community Building</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">2,400</span>
+                                <span>Peak Active Users</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 594K</span>
+                                <span>Budget (20%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">12+ min</span>
+                                <span>Session Duration</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 4: RETENTION</h4>
+                        <p>Long-term Usage & Loyalty</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">83%</span>
+                                <span>Avg Retention</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 297K</span>
+                                <span>Budget (10%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">85%</span>
+                                <span>Day 1 Retention</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stage-card">
+                        <h4>Stage 5: REQUEST</h4>
+                        <p>Revenue Generation & Monetization</p>
+                        <div class="stage-metrics">
+                            <div class="metric">
+                                <span class="metric-value">3,112</span>
+                                <span>Subscriptions</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">BDT 149K</span>
+                                <span>Budget (5%)</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">130%</span>
+                                <span>Subscription Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 1: REACH - Detailed Breakdown -->
+                <div class="chart-container">
+                    <h3>Stage 1: REACH - Download Acquisition & Awareness</h3>
+                    <p><strong>Objective:</strong> Generate 33,250 app downloads</p>
+                    <p><strong>Budget:</strong> BDT 1,190,000 (40% of total budget)</p>
+                    <p><strong>Duration:</strong> Full campaign period with peak in months 4-7</p>
+                    
+                    <h4>Channel Strategy Breakdown</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Channel</th>
+                                    <th>Budget (BDT)</th>
+                                    <th>Budget %</th>
+                                    <th>Expected Downloads</th>
+                                    <th>CPA (BDT)</th>
+                                    <th>ROI Efficiency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Facebook/Meta Ads</strong></td>
+                                    <td>500,000</td>
+                                    <td>42%</td>
+                                    <td>14,000</td>
+                                    <td>36</td>
+                                    <td>High</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Field Campaigns</strong></td>
+                                    <td>400,000</td>
+                                    <td>34%</td>
+                                    <td>12,650</td>
+                                    <td>32</td>
+                                    <td>Highest</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>TikTok/Video Content</strong></td>
+                                    <td>200,000</td>
+                                    <td>17%</td>
+                                    <td>4,350</td>
+                                    <td>46</td>
+                                    <td>Medium</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Branding Collateral</strong></td>
+                                    <td>90,000</td>
+                                    <td>7%</td>
+                                    <td>2,250</td>
+                                    <td>40</td>
+                                    <td>Medium-High</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Detailed Channel Strategies</h4>
+                    <div style="margin: 1rem 0;">
+                        <strong>Facebook/Meta Ads Strategy:</strong>
+                        <ul>
+                            <li>Target Audience: Farmers aged 25-55 in high-priority districts</li>
+                            <li>Campaign Types: Video campaigns, carousel ads, lead generation</li>
+                            <li>Content Focus: Educational farming content, success stories</li>
+                            <li>Targeting: Geographic (district-wise), interest-based, lookalike audiences</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Field Campaigns Strategy:</strong>
+                        <ul>
+                            <li>Approach: Village-level demonstrations, farmer group meetings</li>
+                            <li>Coverage: 150+ villages across priority districts</li>
+                            <li>Methods: QR code scanning, personal demonstrations</li>
+                            <li>Tools: Mobile demo units, printed materials, incentives</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>TikTok/Video Content Strategy:</strong>
+                        <ul>
+                            <li>Strategy: Local influencers, dialect-specific content</li>
+                            <li>Content: Educational farming videos, success stories</li>
+                            <li>Format: Short-form videos (15-60 seconds)</li>
+                            <li>Distribution: TikTok, Facebook Reels, YouTube Shorts</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Branding Collateral Strategy:</strong>
+                        <ul>
+                            <li>Materials: Posters, flyers, dealer network integration</li>
+                            <li>Distribution: Agricultural input dealers, community centers</li>
+                            <li>Design: Bengali language, local cultural elements</li>
+                            <li>QR Codes: Direct app download links</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stage 2: ACTIVATION - Detailed Breakdown -->
+                <div class="chart-container">
+                    <h3>Stage 2: ACTIVATION - Registration & Profile Setup</h3>
+                    <p><strong>Objective:</strong> Convert 53.2% of downloads to registered users (17,700 users)</p>
+                    <p><strong>Budget:</strong> BDT 742,500 (25% of total budget)</p>
+                    <p><strong>Target Conversion Rate:</strong> 53.2% (significantly above industry 15-25%)</p>
+
+                    <h4>Conversion Strategy Breakdown</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Strategy</th>
+                                    <th>Budget (BDT)</th>
+                                    <th>Budget %</th>
+                                    <th>Expected Registrations</th>
+                                    <th>Cost Per Registration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Field Advisor Activations</strong></td>
+                                    <td>260,000</td>
+                                    <td>35%</td>
+                                    <td>6,195</td>
+                                    <td>BDT 42</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Live Events/Quizzes</strong></td>
+                                    <td>230,000</td>
+                                    <td>31%</td>
+                                    <td>5,487</td>
+                                    <td>BDT 42</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>bKash & Onboarding Optimization</strong></td>
+                                    <td>148,000</td>
+                                    <td>20%</td>
+                                    <td>3,540</td>
+                                    <td>BDT 42</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SMS + IVR Campaigns</strong></td>
+                                    <td>104,000</td>
+                                    <td>14%</td>
+                                    <td>2,478</td>
+                                    <td>BDT 42</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Detailed Activation Strategies</h4>
+                    <div style="margin: 1rem 0;">
+                        <strong>Field Advisor Activations:</strong>
+                        <ul>
+                            <li>Approach: Personal assistance during registration process</li>
+                            <li>Coverage: High-priority districts with QR code scanning</li>
+                            <li>Support: Step-by-step guidance for profile completion</li>
+                            <li>Tools: Tablets, mobile hotspots, registration incentives</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Live Events & Quizzes:</strong>
+                        <ul>
+                            <li>Format: Interactive farming knowledge quizzes with prizes</li>
+                            <li>Incentives: Certificates, farming equipment prizes, cash rewards</li>
+                            <li>Platform: In-app gamification with leaderboards</li>
+                            <li>Frequency: Weekly events with seasonal themes</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>bKash & Onboarding Optimization:</strong>
+                        <ul>
+                            <li>Focus: Payment integration, reduced friction onboarding</li>
+                            <li>A/B Testing: Multiple onboarding flows, simplified forms</li>
+                            <li>Features: One-tap registration, social media login options</li>
+                            <li>Support: 24/7 customer service during onboarding</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>SMS + IVR Campaigns:</strong>
+                        <ul>
+                            <li>Campaign: 8-week drip campaign with behavioral triggers</li>
+                            <li>Content: District-specific agricultural tips and reminders</li>
+                            <li>Language: Bengali with local dialect variations</li>
+                            <li>Timing: Peak usage hours (6-9 AM, 6-8 PM)</li>
+                        </ul>
+                    </div>
+
+                    <h4>Key Activation Metrics</h4>
+                    <ul>
+                        <li><strong>Conversion Rate:</strong> 53.2% (industry benchmark: 15-25%)</li>
+                        <li><strong>Profile Completion Rate:</strong> 85%</li>
+                        <li><strong>Time to First Value:</strong> ≤ 5 minutes</li>
+                        <li><strong>Tutorial Completion Rate:</strong> ≥ 70%</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 3: ENGAGEMENT - Detailed Breakdown -->
+                <div class="chart-container">
+                    <h3>Stage 3: ENGAGEMENT - Feature Usage & Community Building</h3>
+                    <p><strong>Objective:</strong> Achieve progressive active user growth (200 → 2,400)</p>
+                    <p><strong>Budget:</strong> BDT 594,000 (20% of total budget)</p>
+                    <p><strong>Target Engagement Rate:</strong> Progressive growth with 2,400 peak monthly active users</p>
+
+                    <h4>Engagement Strategy Breakdown</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Strategy</th>
+                                    <th>Budget (BDT)</th>
+                                    <th>Budget %</th>
+                                    <th>Key Metrics</th>
+                                    <th>Target Outcome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Video Production & Boosting</strong></td>
+                                    <td>202,000</td>
+                                    <td>34%</td>
+                                    <td>80% completion rate</td>
+                                    <td>100+ videos total</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gamification System</strong></td>
+                                    <td>119,000</td>
+                                    <td>20%</td>
+                                    <td>Daily login rewards</td>
+                                    <td>4-tier progression system</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Community Management</strong></td>
+                                    <td>154,000</td>
+                                    <td>26%</td>
+                                    <td>50+ posts daily</td>
+                                    <td>Weekly expert Q&A</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AgriLearn Courses</strong></td>
+                                    <td>119,000</td>
+                                    <td>20%</td>
+                                    <td>70% completion rate</td>
+                                    <td>3,000 enrolled users</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Detailed Engagement Strategies</h4>
+                    <div style="margin: 1rem 0;">
+                        <strong>Video Production & Boosting:</strong>
+                        <ul>
+                            <li>Content Volume: 2-3 videos per week (100+ videos total)</li>
+                            <li>Topics: Seasonal guides, expert interviews, success stories</li>
+                            <li>Platform Distribution: Facebook, YouTube, in-app content</li>
+                            <li>Languages: Bengali with district-specific dialects</li>
+                            <li>Quality: Professional production with local farmers</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Gamification System:</strong>
+                        <ul>
+                            <li>XP System: Points for daily login, quiz completion, video watching</li>
+                            <li>Tier Progression: Bronze → Silver → Gold → Platinum</li>
+                            <li>Leaderboards: District-wise and national rankings</li>
+                            <li>Rewards: Digital badges, exclusive content access, real prizes</li>
+                            <li>Challenges: Weekly farming knowledge competitions</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Community Management:</strong>
+                        <ul>
+                            <li>Daily Moderation: 50+ posts daily across platforms</li>
+                            <li>Weekly Challenges: Farming knowledge competitions</li>
+                            <li>Expert Q&A: Weekly sessions with agricultural experts</li>
+                            <li>User-Generated Content: Farmer success story campaigns</li>
+                            <li>Forums: District-wise discussion groups</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>AgriLearn Courses Platform:</strong>
+                        <ul>
+                            <li>Launch: December 2025</li>
+                            <li>Course Structure: Video lessons + quizzes + certificates</li>
+                            <li>Topics: Crop management, pest control, soil health, weather adaptation</li>
+                            <li>Enrollment Target: 3,000 users</li>
+                            <li>Completion Rate Target: 70%</li>
+                            <li>Certification: Digital certificates for course completion</li>
+                        </ul>
+                    </div>
+
+                    <h4>Key Engagement Metrics</h4>
+                    <ul>
+                        <li><strong>Monthly Active Users:</strong> Progressive growth (200 → 2,400)</li>
+                        <li><strong>Daily Active Users:</strong> 33% of monthly active users</li>
+                        <li><strong>Average Session Duration:</strong> 12+ minutes</li>
+                        <li><strong>Feature Adoption Rate:</strong> ≥ 60%</li>
+                        <li><strong>Video Completion Rate:</strong> ≥ 80%</li>
+                        <li><strong>Quiz Participation Rate:</strong> ≥ 50%</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 4: RETENTION - Detailed Breakdown -->
+                <div class="chart-container">
+                    <h3>Stage 4: RETENTION - Long-term Usage & Loyalty</h3>
+                    <p><strong>Objective:</strong> Maintain 83% average retention rate</p>
+                    <p><strong>Budget:</strong> BDT 297,000 (10% of total budget)</p>
+                    <p><strong>Focus:</strong> Long-term user engagement and loyalty building</p>
+
+                    <h4>Retention Strategy Breakdown</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Strategy</th>
+                                    <th>Budget (BDT)</th>
+                                    <th>Budget %</th>
+                                    <th>Key Features</th>
+                                    <th>Target Outcome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Offline Re-engagement</strong></td>
+                                    <td>113,000</td>
+                                    <td>38%</td>
+                                    <td>Personal outreach</td>
+                                    <td>Win-back dormant users</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Loyalty Coin System</strong></td>
+                                    <td>101,000</td>
+                                    <td>34%</td>
+                                    <td>Rewards program</td>
+                                    <td>Tier-based benefits</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SMS & Push Notifications</strong></td>
+                                    <td>83,000</td>
+                                    <td>28%</td>
+                                    <td>Smart triggers</td>
+                                    <td>Behavioral re-engagement</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Detailed Retention Strategies</h4>
+                    <div style="margin: 1rem 0;">
+                        <strong>Offline Re-engagement:</strong>
+                        <ul>
+                            <li>Field Visits: Personal outreach to dormant users</li>
+                            <li>Community Events: Village-level farming workshops</li>
+                            <li>Win-back Incentives: Special offers for returning users</li>
+                            <li>Personal Touch: One-on-one support for high-value users</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Loyalty Coin System:</strong>
+                        <ul>
+                            <li>Rewards System: Coins for daily activities and engagement</li>
+                            <li>Redemption Options: Premium content, consultation credits</li>
+                            <li>Tier Benefits: Exclusive features for loyal users</li>
+                            <li>Special Events: Double coin days, bonus activities</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>SMS & Push Notifications:</strong>
+                        <ul>
+                            <li>Smart Triggers: Weather alerts, seasonal reminders</li>
+                            <li>Behavioral Notifications: Quiz reminders, course updates</li>
+                            <li>Personalization: District-specific agricultural tips</li>
+                            <li>Timing Optimization: Peak engagement hours</li>
+                        </ul>
+                    </div>
+
+                    <h4>Key Retention Metrics</h4>
+                    <ul>
+                        <li><strong>Day 1 Retention:</strong> 85%</li>
+                        <li><strong>Day 7 Retention:</strong> 65%</li>
+                        <li><strong>Day 30 Retention:</strong> 45%</li>
+                        <li><strong>Overall Retention Rate:</strong> 83% average</li>
+                        <li><strong>Cohort Retention:</strong> ≥ 35% at 90 days</li>
+                    </ul>
+                </div>
+
+                <!-- Stage 5: REQUEST - Detailed Breakdown -->
+                <div class="chart-container">
+                    <h3>Stage 5: REQUEST - Revenue Generation & Monetization</h3>
+                    <p><strong>Objective:</strong> Generate 3,112 advisory subscriptions</p>
+                    <p><strong>Budget:</strong> BDT 148,500 (5% of total budget)</p>
+                    <p><strong>Focus:</strong> Converting engaged users to paying customers</p>
+
+                    <h4>Monetization Strategy Breakdown</h4>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Strategy</th>
+                                    <th>Budget (BDT)</th>
+                                    <th>Budget %</th>
+                                    <th>Target Audience</th>
+                                    <th>Expected Outcome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Advisory Sales Campaigns</strong></td>
+                                    <td>67,000</td>
+                                    <td>45%</td>
+                                    <td>Active users</td>
+                                    <td>Progressive monthly growth</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>A/B Testing & Optimization</strong></td>
+                                    <td>49,000</td>
+                                    <td>33%</td>
+                                    <td>All user segments</td>
+                                    <td>Optimized conversion rates</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Referral Rewards</strong></td>
+                                    <td>32,000</td>
+                                    <td>22%</td>
+                                    <td>Existing subscribers</td>
+                                    <td>Viral growth mechanism</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Detailed Monetization Strategies</h4>
+                    <div style="margin: 1rem 0;">
+                        <strong>Advisory Sales Campaigns:</strong>
+                        <ul>
+                            <li>Target Audience: Gold and Platinum tier users</li>
+                            <li>Approach: Personalized offers, success stories</li>
+                            <li>Packages: Multiple pricing tiers with different features</li>
+                            <li>Payment Methods: bKash integration, mobile payments</li>
+                            <li>Free Trials: 30-day trial periods for premium features</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>A/B Testing & Optimization:</strong>
+                        <ul>
+                            <li>Package Testing: Different pricing models and features</li>
+                            <li>Payment Methods: bKash integration optimization</li>
+                            <li>Landing Pages: Multiple conversion flow testing</li>
+                            <li>Messaging: Value proposition optimization</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin: 1rem 0;">
+                        <strong>Referral Rewards Program:</strong>
+                        <ul>
+                            <li>Incentive Structure: BDT 50 for referrer, BDT 25 for referee</li>
+                            <li>Viral Mechanics: Double rewards for successful referrals</li>
+                            <li>Trust Network: Leverage social connections among farmers</li>
+                            <li>Tracking: Advanced referral tracking and attribution</li>
+                        </ul>
+                    </div>
+
+                    <h4>Revenue Streams</h4>
+                    <ul>
+                        <li><strong>Advisory Subscriptions:</strong> Monthly/yearly premium advisory services</li>
+                        <li><strong>Consultation Services:</strong> One-on-one expert consultations</li>
+                        <li><strong>Premium Content:</strong> Advanced courses and exclusive content</li>
+                        <li><strong>Loan Facilitation:</strong> Commission from loan applications</li>
+                    </ul>
+
+                    <h4>Key Monetization Metrics</h4>
+                    <ul>
+                        <li><strong>Advisory Subscriptions:</strong> 3,112 total (progressive growth 60 → 600)</li>
+                        <li><strong>Subscription Rate:</strong> 130% of active users (high engagement indicator)</li>
+                        <li><strong>Average Revenue Per User:</strong> BDT 292/month</li>
+                        <li><strong>Customer LTV:</strong> BDT 3,500</li>
+                        <li><strong>Conversion Rate:</strong> Active users to subscribers: 130%</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Targets & Metrics Section -->
+            <section class="content-section" id="targets">
+                <h2>Monthly Targets & Key Metrics</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>App Downloads</th>
+                                <th>Registered Users</th>
+                                <th>Active Users</th>
+                                <th>Advisory Subscriptions</th>
+                                <th>Retention Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Aug 2025</td><td>1,237</td><td>600</td><td>200</td><td>60</td><td>82%</td></tr>
+                            <tr><td>Sep 2025</td><td>1,856</td><td>950</td><td>500</td><td>140</td><td>83%</td></tr>
+                            <tr><td>Oct 2025</td><td>2,474</td><td>1,300</td><td>800</td><td>195</td><td>84%</td></tr>
+                            <tr><td>Nov 2025</td><td>3,093</td><td>1,650</td><td>1,000</td><td>330</td><td>85%</td></tr>
+                            <tr><td>Dec 2025</td><td>3,402</td><td>1,800</td><td>1,200</td><td>270</td><td>84%</td></tr>
+                            <tr><td>Jan 2026</td><td>2,320</td><td>1,200</td><td>1,400</td><td>120</td><td>80%</td></tr>
+                            <tr><td>Feb 2026</td><td>2,629</td><td>1,350</td><td>1,650</td><td>135</td><td>81%</td></tr>
+                            <tr><td>Mar 2026</td><td>3,248</td><td>1,700</td><td>1,800</td><td>255</td><td>83%</td></tr>
+                            <tr><td>Apr 2026</td><td>4,021</td><td>2,100</td><td>2,000</td><td>420</td><td>85%</td></tr>
+                            <tr><td>May 2026</td><td>4,330</td><td>2,250</td><td>2,200</td><td>562</td><td>85%</td></tr>
+                            <tr><td>Jun 2026</td><td>4,640</td><td>2,400</td><td>2,400</td><td>600</td><td>86%</td></tr>
+                            <tr style="font-weight: bold; background: #f0f8ff;"><td>TOTAL</td><td>33,250</td><td>17,700</td><td>-</td><td>3,112</td><td>83% Avg</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Key Product Conversion Metrics</h3>
+                <div class="chart-container">
+                    <ul>
+                        <li><strong>App → Registration:</strong> 53.2%</li>
+                        <li><strong>Registration → Active Users:</strong> 13.6%</li>
+                        <li><strong>Registration → Subscription:</strong> 17.6%</li>
+                        <li><strong>Active Users → Subscription:</strong> 130%</li>
+                        <li><strong>App → Subscription:</strong> 9.4%</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- District Strategy Section -->
+            <section class="content-section" id="districts">
+                <h2>District-wise Implementation Strategy</h2>
+                <div class="district-grid">
+                    <div class="district-card">
+                        <div class="district-name">Bogura (Sajahanpur)</div>
+                        <div class="district-target">5,985 downloads</div>
+                        <p>18% of total • Priority Score: 0.88</p>
+                        <p>Field Team: 2 dedicated advisors</p>
+                        <p>Marketing Budget: BDT 535K</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Jashore</div>
+                        <div class="district-target">5,320 downloads</div>
+                        <p>16% of total • Historical High Performance</p>
+                        <p>Strategy: Leverage existing user base</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Pabna & Natore</div>
+                        <div class="district-target">4,988 downloads</div>
+                        <p>15% of total • Combined Strategy</p>
+                        <p>Joint campaigns and shared resources</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Rajshahi</div>
+                        <div class="district-target">4,323 downloads</div>
+                        <p>13% of total • Digital-first approach</p>
+                        <p>Selective field presence</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Sirajganj</div>
+                        <div class="district-target">3,990 downloads</div>
+                        <p>12% of total • Medium priority</p>
+                    </div>
+                    <div class="district-card">
+                        <div class="district-name">Jamalpur</div>
+                        <div class="district-target">3,325 downloads</div>
+                        <p>10% of total • Medium priority</p>
+                    </div>
+                </div>
+
+                <h3>Regional Distribution</h3>
+                <div class="chart-container">
+                    <p><strong>Top 4 districts:</strong> 62% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 62%;"></div>
+                    </div>
+                    <p><strong>Medium districts:</strong> 30% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                    <p><strong>Lower priority districts:</strong> 8% of total downloads</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 8%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget & ROI Section -->
+            <section class="content-section" id="budget">
+                <h2>Budget Allocation & ROI Analysis</h2>
+                
+                <div class="table-container">
+                    <h3>Total Investment Breakdown</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>Budget (BDT)</th>
+                                <th>Percentage</th>
+                                <th>Primary Objective</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>REACH</td><td>1,188,000</td><td>40%</td><td>Download Acquisition</td></tr>
+                            <tr><td>ACTIVATION</td><td>742,500</td><td>25%</td><td>User Registration</td></tr>
+                            <tr><td>ENGAGEMENT</td><td>594,000</td><td>20%</td><td>Feature Adoption</td></tr>
+                            <tr><td>RETENTION</td><td>297,000</td><td>10%</td><td>User Loyalty</td></tr>
+                            <tr><td>REQUEST</td><td>148,500</td><td>5%</td><td>Revenue Generation</td></tr>
+                            <tr style="font-weight: bold; background: #f0f8ff;"><td>TOTAL</td><td>2,970,000</td><td>100%</td><td>Complete Funnel</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Customer Acquisition Cost Analysis</h3>
+                <div class="chart-container">
+                    <p><strong>Cost Per Download:</strong> BDT 89</p>
+                    <p><strong>Cost Per Registered User:</strong> BDT 168</p>
+                    <p><strong>Cost Per Active User (Final):</strong> BDT 1,238</p>
+                </div>
+
+                <h3>Customer Lifetime Value & ROI</h3>
+                <div class="chart-container">
+                    <ul>
+                        <li><strong>Loan Interest Revenue:</strong> BDT 2,500 per customer</li>
+                        <li><strong>Advisory Subscription:</strong> BDT 1,000 per customer annually</li>
+                        <li><strong>Transaction Fees:</strong> BDT 500 per customer annually</li>
+                        <li><strong>Partnership Revenue:</strong> BDT 300 per customer annually</li>
+                        <li><strong>Total LTV:</strong> BDT 3,500 per active customer</li>
+                    </ul>
+                    
+                    <h4>LTV/CAC Analysis</h4>
+                    <p><strong>LTV/CAC Ratio:</strong> 2.8:1 (Healthy ratio, above 2.5:1 benchmark)</p>
+                    <p><strong>Payback Period:</strong> 4.2 months</p>
+                    <p><strong>Year 1 ROI:</strong> 119%</p>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section class="content-section" id="timeline">
+                <h2>Implementation Timeline</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Period</th>
+                                <th>Budget (BDT)</th>
+                                <th>Target Downloads</th>
+                                <th>Key Activities</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Foundation</td>
+                                <td>Aug 2025</td>
+                                <td>200,000</td>
+                                <td>1,237</td>
+                                <td>Launch event, initial campaigns, field team deployment</td>
+                            </tr>
+                            <tr>
+                                <td>Expansion</td>
+                                <td>Sep 2025</td>
+                                <td>233,000</td>
+                                <td>1,856</td>
+                                <td>Multi-district expansion, bKash integration</td>
+                            </tr>
+                            <tr>
+                                <td>Growth</td>
+                                <td>Oct-Nov 2025</td>
+                                <td>556,000</td>
+                                <td>5,567</td>
+                                <td>Peak advertising, all districts active, gamification</td>
+                            </tr>
+                            <tr>
+                                <td>Optimization</td>
+                                <td>Dec 2025-Feb 2026</td>
+                                <td>835,000</td>
+                                <td>8,351</td>
+                                <td>AgriLearn platform, quality improvement</td>
+                            </tr>
+                            <tr>
+                                <td>Peak Performance</td>
+                                <td>Mar-Jun 2026</td>
+                                <td>1,624,000</td>
+                                <td>15,239</td>
+                                <td>Referral program, community competitions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Risk Analysis Section -->
+            <section class="content-section" id="risks">
+                <h2>Risk Assessment & Mitigation</h2>
+                
+                <h3>High-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>1. Conversion Rate Maintenance <span class="risk-level risk-high">High Risk</span></h4>
+                    <p><strong>Risk:</strong> Maintaining 53.2% registration rate</p>
+                    <p><strong>Impact:</strong> Reduced registered user base</p>
+                    <p><strong>Mitigation:</strong> Intensive onboarding optimization, field support</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>2. Active User Growth Sustainability <span class="risk-level risk-high">High Risk</span></h4>
+                    <p><strong>Risk:</strong> Achieving 200 → 2,400 active user progression</p>
+                    <p><strong>Impact:</strong> Missing engagement targets</p>
+                    <p><strong>Mitigation:</strong> Continuous content creation, gamification, community building</p>
+                </div>
+
+                <h3>Medium-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>3. Budget Efficiency <span class="risk-level risk-medium">Medium Risk</span></h4>
+                    <p><strong>Risk:</strong> Higher than expected CPA</p>
+                    <p><strong>Impact:</strong> Budget overrun</p>
+                    <p><strong>Mitigation:</strong> Real-time campaign optimization, channel reallocation</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h4>4. Seasonal Variations <span class="risk-level risk-medium">Medium Risk</span></h4>
+                    <p><strong>Risk:</strong> Usage fluctuations during farming seasons</p>
+                    <p><strong>Impact:</strong> Retention rate variations</p>
+                    <p><strong>Mitigation:</strong> Year-round content, non-seasonal features</p>
+                </div>
+
+                <h3>Low-Risk Factors</h3>
+                <div style="margin-bottom: 2rem;">
+                    <h4>5. Competition Intensification <span class="risk-level risk-low">Low Risk</span></h4>
+                    <p><strong>Risk:</strong> New agricultural apps entering market</p>
+                    <p><strong>Impact:</strong> Increased customer acquisition cost</p>
+                    <p><strong>Mitigation:</strong> Strong brand differentiation, first-mover advantage</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Animate progress bars when they come into view
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 500);
+            });
+        }
+
+        // Initialize animations on page load
+        window.addEventListener('load', () => {
+            setTimeout(animateProgressBars, 1000);
+        });
+
+        // Re-animate when switching sections
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Animate progress bars in the new section
+            setTimeout(animateProgressBars, 300);
+        }
+    </script>
+</body>
+</html>
